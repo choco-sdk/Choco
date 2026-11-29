@@ -20,7 +20,10 @@ auto prefix="INFO";
  std::fprintf(stderr,"[Choco/%s] %.*s\n",prefix,static_cast<int>(message.size()),message.data());
 #endif
 }
-bool valid_id(std::string_view id){if(id.empty()||id.size()>96)return false;return std::all_of(id.begin(),id.end(),[](unsigned char c){return(c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='.'||c=='_'||c=='-';}
+bool valid_id(std::string_view id){
+ if(id.empty()||id.size()>96)return false;
+ return std::all_of(id.begin(),id.end(),[](unsigned char c){return(c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='.'||c=='_'||c=='-';});
+}
 } // anonymous namespace
 void set_log_sink(LogSink sink){std::lock_guard lock(sink_mutex);active_sink=std::move(sink);}
 void log(LogLevel level,std::string_view message){LogSink sink;{std::lock_guard lock(sink_mutex);sink=active_sink;}if(sink)sink(level,message);else default_sink(level,message);}
